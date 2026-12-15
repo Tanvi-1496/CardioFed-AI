@@ -36,7 +36,7 @@ Both are off by default and run inside the hospital:
 `hospital_level_epsilon` reports (ε, δ)-differential privacy at δ = 10⁻⁵ for **a hospital's whole contribution**. Replacing all of a hospital's data moves its clipped update by at most twice the clipping norm. Each round is then 2/σ²-zCDP for noise multiplier σ, rounds add up, and ρ-zCDP implies ε = ρ + 2√(ρ ln(1/δ)) (Bun and Steinke, 2016).
 
 - It covers the weights only. Losses, update sizes, confusion matrices and temperature losses are sent without noise, so the **complete protocol has no formal guarantee**.
-- With only four hospitals there is no crowd to hide in. Noise levels that keep the model useful give an epsilon in the thousands or more, which is no protection. [EXPERIMENTS.md](EXPERIMENTS.md) has the numbers.
+- With only four hospitals there is no crowd to hide in. In our experiments, every noise level that kept the model useful had an epsilon above 600,000, which is no protection, and noise for an epsilon near 10 left a model that only answers "normal". [EXPERIMENTS.md](EXPERIMENTS.md) has the numbers.
 - Patient-level privacy would need DP-SGD in each hospital. It is not implemented.
 
 ## Not implemented

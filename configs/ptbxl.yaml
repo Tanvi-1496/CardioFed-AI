@@ -29,3 +29,6 @@ runs:
   - { model: cnn, strategy: fedavg, clip_norm: 2.0 }
   - { model: cnn, strategy: fedavg, clip_norm: 2.0, noise_multiplier: 0.001 }
   - { model: cnn, strategy: fedavg, clip_norm: 2.0, noise_multiplier: 0.01 }
+  - { model: cnn, strategy: fedavg, clip_norm: 2.0, noise_multiplier: 0.1 }
+  - { model: cnn, strategy: fedavg, clip_norm: 2.0, noise_multiplier: 1.0 }
+  - { model: cnn, strategy: fedavg, clip_norm: 2.0, noise_multiplier: 6.0 }

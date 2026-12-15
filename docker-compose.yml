@@ -1,0 +1,16 @@
+# Both ports are bound to this machine only, because the API has no authentication.
+services:
+  api:
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      CARDIOFED_CORS_ORIGINS: http://localhost:8080
+      CARDIOFED_ALLOW_TRAINING: ${CARDIOFED_ALLOW_TRAINING:-true}
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+  web:
+    build: { context: ., dockerfile: docker/web.Dockerfile }
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      api: { condition: service_healthy }

@@ -1,7 +1,7 @@
 """The on-disk layout that keeps every hospital's ECGs in a folder of its own.
 
-    data/processed/<cohort>/manifest.json
-    data/processed/<cohort>/<hospital>/{train,val,test}_{signals,labels,patients}.npy
+data/processed/<cohort>/manifest.json
+data/processed/<cohort>/<hospital>/{train,val,test}_{signals,labels,patients}.npy
 """
 
 from __future__ import annotations

@@ -38,6 +38,7 @@ Tests worth knowing about:
 - All dashboard pages in a browser with models trained on PTB-XL, in light and dark mode and at phone width
 - CSV upload through the dashboard
 - Docker Compose from a clean clone: prepare, train, predict, explain, and start a run through nginx
+- The README steps on Windows from a fresh GitHub clone, with CPU PyTorch and synthetic data: `setup.ps1`, the test suite, prepare, three training rounds, and `start.ps1` serving the dashboard and API
 
 ## Known gaps
 

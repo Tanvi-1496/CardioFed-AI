@@ -1,0 +1,31 @@
+# The experiments reported in docs/EXPERIMENTS.md.
+# Run with: python -m cardiofed suite configs/ptbxl.yaml
+seeds: [42, 43, 44]
+defaults:
+  cohort: ptbxl-site
+  rounds: 30
+  local_epochs: 1
+  batch_size: 64
+  learning_rate: 0.001
+runs:
+  # Centralised and federated training on the recording-site partition
+  - { model: cnn, mode: centralized }
+  - { model: cnn, strategy: fedavg }
+  - { model: cnn, strategy: fedprox, proximal_mu: 0.01 }
+  - { model: cnn, strategy: fedprox, proximal_mu: 0.1 }
+  - { model: transformer, mode: centralized }
+  - { model: transformer, strategy: fedavg }
+  - { model: transformer, strategy: fedprox, proximal_mu: 0.01 }
+  # What each hospital achieves alone
+  - { model: cnn, mode: local, hospital: alpha }
+  - { model: cnn, mode: local, hospital: beta }
+  - { model: cnn, mode: local, hospital: gamma }
+  - { model: cnn, mode: local, hospital: delta }
+  # Effect of the partition
+  - { cohort: ptbxl-iid, model: cnn, strategy: fedavg }
+  - { cohort: ptbxl-dirichlet, model: cnn, strategy: fedavg }
+  - { cohort: ptbxl-dirichlet, model: cnn, strategy: fedprox, proximal_mu: 0.1 }
+  # Cost of clipping and noise
+  - { model: cnn, strategy: fedavg, clip_norm: 2.0 }
+  - { model: cnn, strategy: fedavg, clip_norm: 2.0, noise_multiplier: 0.001 }
+  - { model: cnn, strategy: fedavg, clip_norm: 2.0, noise_multiplier: 0.01 }

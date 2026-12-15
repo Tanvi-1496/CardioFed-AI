@@ -56,7 +56,9 @@ class RunConfig:
         if self.mode == "local":
             return f"Local only ({self.hospital.title()})"
         name = "FedAvg" if self.strategy == "fedavg" else f"FedProx (mu={self.proximal_mu:g})"
-        return f"{name} + DP noise" if self.noise_multiplier else name
+        if self.noise_multiplier:
+            return f"{name} + clipping + noise ({self.noise_multiplier:g})"
+        return f"{name} + clipping" if self.clip_norm else name
 
     def to_dict(self) -> dict:
         return asdict(self)

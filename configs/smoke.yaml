@@ -1,0 +1,10 @@
+# A quick check on synthetic ECGs. Its scores say nothing about real ECGs.
+# Run with: python -m cardiofed prepare --source synthetic
+#           python -m cardiofed suite configs/smoke.yaml
+defaults:
+  cohort: synthetic-site
+  rounds: 3
+runs:
+  - { model: cnn, mode: centralized }
+  - { model: cnn, strategy: fedavg }
+  - { model: transformer, strategy: fedprox }

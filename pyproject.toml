@@ -19,7 +19,7 @@ include = ["cardiofed*", "backend*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["slow: starts Flower's Ray simulation engine"]
+filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
 line-length = 100
@@ -27,3 +27,6 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "NPY", "SIM"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.File", "fastapi.Form", "fastapi.Query"]

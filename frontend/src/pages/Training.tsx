@@ -48,12 +48,12 @@ function Progress({ run }: { run: RunDetail }) {
       </div>
       <div className="grid">
         <Card title="Global validation macro F1">
-          <Trend label="Global validation macro F1 by round" data={run.rounds.map(({ round, macro_f1 }) => ({ round, macro_f1 }))}
+          <Trend domain={["auto", 1]} label="Global validation macro F1 by round" data={run.rounds.map(({ round, macro_f1 }) => ({ round, macro_f1 }))}
             series={[{ key: "macro_f1", name: "Macro F1", color: "var(--series-1)" }]} />
         </Card>
         {last.hospitals ? (
           <>
-            <Card title="Validation macro F1 in each hospital"><Trend label="Validation macro F1 by hospital" data={pick("macro_f1")} series={FEDERATED} /></Card>
+            <Card title="Validation macro F1 in each hospital"><Trend label="Validation macro F1 by hospital" data={pick("macro_f1")} domain={["auto", 1]} series={FEDERATED} /></Card>
             <Card title="Local training loss"><Trend label="Training loss by hospital" data={pick("train_loss")} series={FEDERATED} /></Card>
             <Card title="Distance moved from the global model" note="L2 norm of each hospital's update, before any clipping.">
               <Trend label="Update norm by hospital" data={pick("update_norm")} series={FEDERATED} />

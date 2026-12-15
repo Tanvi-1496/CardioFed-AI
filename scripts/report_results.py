@@ -85,8 +85,8 @@ def write_tables(groups: list[dict]) -> str:
 
 
 def write_figure(groups: list[dict], path: Path) -> None:
-    """Macro F1 on the recording-site partition: mean and standard deviation over seeds."""
-    rows = [g for g in groups if g["cohort"] == "ptbxl-site"][::-1]
+    """Macro F1 by recording site, without the privacy runs: mean and deviation over seeds."""
+    rows = [g for g in groups if g["cohort"] == "ptbxl-site" and "clipping" not in g["label"]][::-1]
     figure, axis = plt.subplots(figsize=(8, 0.36 * len(rows) + 1), layout="constrained")
     for y, group in enumerate(rows):
         f1 = group["metrics"]["macro_f1"]

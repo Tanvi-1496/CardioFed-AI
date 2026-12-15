@@ -16,7 +16,7 @@ const TOOLTIP = {
 };
 
 export function Trend({ data, series, domain, label }: {
-  data: Record<string, number>[]; series: Series[]; domain?: [number, number]; label: string;
+  data: Record<string, number>[]; series: Series[]; domain?: [number | "auto", number]; label: string;
 }) {
   return (
     <div className="chart" role="img" aria-label={label}>
@@ -28,7 +28,7 @@ export function Trend({ data, series, domain, label }: {
           <Tooltip {...TOOLTIP} labelFormatter={(round) => `Round ${round}`}
             formatter={(value, name) => [Number(value).toFixed(3), name]} />
           {series.length > 1 && (
-            <Legend iconType="plainline" formatter={(name) => <span className="legend">{name}</span>} />
+            <Legend iconType="plainline" itemSorter={null} formatter={(name) => <span className="legend">{name}</span>} />
           )}
           {series.map((line) => (
             <Line key={line.key} dataKey={line.key} name={line.name} stroke={line.color} strokeWidth={2}
